@@ -141,6 +141,15 @@ it('can retrieve user data for advanced matching', function () {
     ]);
 });
 
+it('normalizes identifiers for advanced matching before sending a server event', function () {
+    $this->actingAs(new User(['id' => 12345, 'email' => 'Test@Example.com']));
+
+    $data = $this->metaPixel->userData()->setPhone('+1 416 555 0123')->normalize();
+
+    expect($data['em'])->toBe([hash('sha256', 'test@example.com')])
+        ->and($data['ph'])->toBe([hash('sha256', '14165550123')]);
+});
+
 it('returns null when no user is authenticated for getUser', function () {
     Auth::shouldReceive('check')
         ->once()
