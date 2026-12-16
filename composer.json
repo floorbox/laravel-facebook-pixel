@@ -17,7 +17,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "facebook/php-business-sdk": "^19.0",
+        "facebook/php-business-sdk": "^19.0 || ^24.0.1",
         "illuminate/contracts": "^13.0",
         "spatie/laravel-package-tools": "^1.11"
     },
